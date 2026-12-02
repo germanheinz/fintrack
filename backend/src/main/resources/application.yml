@@ -29,7 +29,7 @@ fintrack:
     base-url: ${FINTRACK_AI_URL:http://localhost:8000}
     # Shared secret with fintrack_ai. Dev value only. Real value comes from a secrets manager.
     token: ${FINTRACK_AI_TOKEN:dev-only-ai-token}
-    timeout-seconds: 30
+    timeout-seconds: 90
     # Below this confidence, or with an unknown category, the receipt goes to review.
     confidence-threshold: 0.7
   outbox:

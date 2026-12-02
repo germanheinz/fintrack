@@ -476,7 +476,8 @@ tickets reales cuadra, se agrega el fallback `/extract` en `fintrack_ai`
          Hecho: worker (`OutboxWorker`, claim con `SKIP LOCKED`, lease,
          backoff, `FAILED`), puerto `CategorizationClient`, stub por
          palabras clave y `GET /api/receipts/{id}`. Servicio `fintrack_ai/`
-         (Python, FastAPI, Anthropic con tool use): categoriza con la lista
+         (Python, FastAPI; proveedor Ollama local por defecto o Anthropic):
+         categoriza con la lista
          del usuario como enum, valida la salida y se conecta con
          `fintrack.ai.mode=http`. Falta: cascade (lookup exacto y RAG con
          pgvector), memoria con las correcciones del usuario y mostrar el

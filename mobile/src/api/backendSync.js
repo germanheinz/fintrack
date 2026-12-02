@@ -9,6 +9,15 @@ const BACKEND_TOKEN_KEY = 'backendSyncToken';
 
 const backendClient = axios.create({ baseURL: BASE_URL, timeout: 15000 });
 
+// An expired or rejected token is useless. The error is passed on unchanged.
+backendClient.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if (error.response?.status === 401) await AsyncStorage.removeItem(BACKEND_TOKEN_KEY);
+    throw error;
+  }
+);
+
 const authConfig = async () => {
   const token = await AsyncStorage.getItem(BACKEND_TOKEN_KEY);
   if (!token) throw new Error('Connect to the backend first (Settings)');

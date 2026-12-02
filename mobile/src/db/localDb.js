@@ -248,6 +248,20 @@ export const createReceiptTransaction = async (userId, { id, amount, description
   return getTransactionById(userId, id);
 };
 
+// All-or-nothing bulk insert used by the bank statement import.
+export const createTransactionsBulk = async (userId, transactions) => {
+  const db = await getDb();
+  await db.withTransactionAsync(async () => {
+    for (const t of transactions) {
+      await db.runAsync(
+        'INSERT INTO transactions (id, amount, description, date, type, category_id, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [uuid(), t.amount, t.description || '', t.date, t.type, t.categoryId, userId]
+      );
+    }
+  });
+  return transactions.length;
+};
+
 export const getTransactionItems = async (userId, transactionId) => {
   const db = await getDb();
   const rows = await db.getAllAsync(

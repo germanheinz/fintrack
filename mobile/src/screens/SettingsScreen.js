@@ -152,6 +152,21 @@ export default function SettingsScreen({ navigation }) {
         contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + 24 }]}
         keyboardShouldPersistTaps="handled"
       >
+        <TouchableOpacity
+          style={[styles.card, { marginBottom: 24 }]}
+          onPress={() => navigation.navigate('ImportStatement')}
+          disabled={busy}
+        >
+          <View style={[styles.cardIcon, { backgroundColor: '#FFF4E5' }]}>
+            <Ionicons name="document-text-outline" size={22} color="#FF9800" />
+          </View>
+          <View style={styles.cardText}>
+            <Text style={styles.cardTitle}>Import bank statement</Text>
+            <Text style={styles.cardSub}>Load transactions from an Excel/CSV file (BBVA…)</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color="#bbb" />
+        </TouchableOpacity>
+
         <Text style={styles.sectionLabel}>Backup & transfer</Text>
         <Text style={styles.hint}>
           Move your data to another phone: export a backup file here, send it to the

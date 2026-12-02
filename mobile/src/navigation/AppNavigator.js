@@ -16,6 +16,7 @@ import CategoriesScreen from '../screens/CategoriesScreen';
 import AddTransactionScreen from '../screens/AddTransactionScreen';
 import YearlyScreen from '../screens/YearlyScreen';
 import SettingsScreen from '../screens/SettingsScreen';
+import ImportStatementScreen from '../screens/ImportStatementScreen';
 import ScanReceiptScreen from '../screens/ScanReceiptScreen';
 import ReviewReceiptScreen from '../screens/ReviewReceiptScreen';
 import ReceiptDetailScreen from '../screens/ReceiptDetailScreen';
@@ -79,6 +80,7 @@ function MainNavigator() {
       />
       <RootStack.Screen name="Yearly" component={YearlyScreen} />
       <RootStack.Screen name="Settings" component={SettingsScreen} />
+      <RootStack.Screen name="ImportStatement" component={ImportStatementScreen} />
       <RootStack.Screen name="ScanReceipt" component={ScanReceiptScreen} />
       <RootStack.Screen name="ReviewReceipt" component={ReviewReceiptScreen} />
       <RootStack.Screen name="ReceiptDetail" component={ReceiptDetailScreen} />

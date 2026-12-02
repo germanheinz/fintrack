@@ -131,7 +131,11 @@ export default function ReviewReceiptScreen({ navigation, route }) {
       });
       Alert.alert('Saved', 'Receipt saved.', [{ text: 'OK', onPress: () => navigation.navigate('MainTabs') }]);
     } catch (e) {
-      Alert.alert('Could not save', e.response?.data?.message || e.message || 'Request failed');
+      if (e.response?.status === 401) {
+        Alert.alert('Session expired', 'Reconnect in Settings, Sync with backend, and save again.');
+      } else {
+        Alert.alert('Could not save', e.response?.data?.message || e.message || 'Request failed');
+      }
     } finally {
       setSaving(false);
     }

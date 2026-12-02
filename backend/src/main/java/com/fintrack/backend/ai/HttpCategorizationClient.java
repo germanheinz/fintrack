@@ -22,10 +22,13 @@ public class HttpCategorizationClient implements CategorizationClient {
     public HttpCategorizationClient(
             @Value("${fintrack.ai.base-url}") String baseUrl,
             @Value("${fintrack.ai.token}") String token,
-            @Value("${fintrack.ai.timeout-seconds:30}") long timeoutSeconds
+            @Value("${fintrack.ai.timeout-seconds:90}") long timeoutSeconds
     ) {
-        JdkClientHttpRequestFactory requestFactory =
-                new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build());
+        // HTTP/1.1 only: the default tries an h2c upgrade, and uvicorn then loses the request body.
+        JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(5))
+                .build());
         // A language model can take several seconds, so the read timeout is long.
         requestFactory.setReadTimeout(Duration.ofSeconds(timeoutSeconds));
         this.restClient = RestClient.builder()
